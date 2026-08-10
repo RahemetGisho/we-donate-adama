@@ -1,0 +1,45 @@
+:root {
+  --primary: #12304A;
+  --primary-dark: #0B2235;
+  --primary-light: #1E4A6E;
+  --secondary: #0F8B78;
+  --secondary-dark: #087563;
+  --secondary-light: #E6F4F1;
+  --success: #18A77A;
+  --accent: #F4B942;
+  --accent-soft: #FDF3DC;
+
+  --background: #F6F9FB;
+  --surface: #FFFFFF;
+  --surface-soft: #F0F4F8;
+
+  --text-primary: #17202A;
+  --text-secondary: #64748B;
+  --border: #E2E8F0;
+
+  --danger: #DC4C4C;
+  --danger-soft: #FCEBEB;
+  --warning: #E5A72B;
+  --warning-soft: #FBF0DC;
+  --info: #2D7DD2;
+  --info-soft: #E5F0FB;
+
+  --shadow-sm: 0 2px 8px rgba(18, 48, 74, 0.06);
+  --shadow-md: 0 8px 24px rgba(18, 48, 74, 0.10);
+  --shadow-lg: 0 16px 40px rgba(18, 48, 74, 0.14);
+  --shadow-accent: 0 8px 24px rgba(15, 139, 120, 0.28);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+
+  --font-display: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+
+  --header-h: 76px;
+  --header-h-scrolled: 64px;
+
+  --container: 1200px;
+  --sidebar-w: 268px;
+}
