@@ -1,29 +1,52 @@
 const prisma = require('../prismaClient');
 
-// Get all audit logs (Admin only)
-exports.getAllAuditLogs = async (req, res) => {
+/**
+ * Helper function to record audit logs anywhere in the application.
+ * Does not throw errors to prevent blocking primary transactions if logging fails.
+ */
+const logAction = async ({ userId, action, entity, entityId, details, ipAddress }) => {
+  try {
+    await prisma.auditLog.create({
+      data: {
+        userId,
+        action,
+        entity,
+        entityId: entityId ? String(entityId) : null,
+        details: details ? (typeof details === 'object' ? JSON.stringify(details) : details) : null,
+        ipAddress: ipAddress || null,
+      },
+    });
+  } catch (error) {
+    console.error('Audit Log Creation Failed:', error.message);
+  }
+};
+
+/**
+ * Controller endpoint to fetch all audit logs for Admins.
+ */
+const getAuditLogs = async (req, res) => {
   try {
     const logs = await prisma.auditLog.findMany({
       include: {
-        user: { select: { fullName: true, email: true, role: true } },
+        user: {
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+            role: true,
+          },
+        },
       },
       orderBy: { createdAt: 'desc' },
     });
 
-    res.status(200).json(logs);
+    res.json(logs);
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: 'Server error fetching audit logs' });
+    res.status(500).json({ error: 'Failed to fetch audit logs', details: error.message });
   }
 };
 
-// Helper function other controllers can use to log an action
-exports.logAction = async (userId, action, details = null) => {
-  try {
-    await prisma.auditLog.create({
-      data: { userId, action, details },
-    });
-  } catch (error) {
-    console.error('Failed to write audit log:', error);
-  }
+module.exports = {
+  logAction,
+  getAuditLogs,
 };
