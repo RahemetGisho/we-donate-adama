@@ -1,7 +1,7 @@
 ## 📁 Project Structure
 
 ```
-wefun/
+wedonate/
 ├── backend/
 │   ├── prisma/
 │   │   └── schema.prisma          # Database schema
